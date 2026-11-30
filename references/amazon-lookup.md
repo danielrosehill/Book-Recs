@@ -38,7 +38,9 @@ results on `window.__x` and page through them.
 ## Product page facts
 
 `fetch('/dp/<ASIN>')`, parse, then read rows from `tr, #detailBullets_feature_div li` (strip
-U+200E/U+200F marks). Books carry `Print length`, `Item Weight` and `Dimensions` there. Amazon
+U+200E/U+200F marks). Books carry `Print length`, `Item Weight` and `Dimensions` there. The list price (RRP), when Amazon
+shows one, is the struck-through price: `.a-text-price .a-offscreen` near `#corePrice_feature_div`,
+or text `List Price:` on the page; a search card's struck price is `.a-price.a-text-price .a-offscreen`. Amazon
 rarely lists **package** dimensions for any product; what is shown is the item itself.
 
 ## Gotchas

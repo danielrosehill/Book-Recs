@@ -16,9 +16,10 @@ ideally a private git repo, which `setup` creates or connects.
 | `import-history` | Merge Goodreads / StoryGraph library CSVs and Amazon order-history CSVs (books only) into the workspace, de-duplicated |
 | `log-book` | Record a verdict on a book: stars, a line on why, tags |
 | `taste-profile` | Rebuild `profile.md`: loves, avoids, authors, format preferences, with example titles |
-| `recommend` | Main skill: a ranked, verified list from a brief ("offbeat gift for an architect"), saved to the workspace |
+| `recommend` | Main skill: a ranked, verified list from a brief ("offbeat gift for an architect"), saved to the workspace with RRP on every pick; "shortlist" gives exactly N |
 | `more-like-this` | "If you liked X, you might also like…", each pick linked to the seed book |
-| `find-copy` | Edition, format, price, Prime, delivery date and weight on Amazon (or other bookshops) |
+| `find-copy` | Edition, format, RRP, price, Prime, delivery date and weight on Amazon (or other bookshops) |
+| `present-list` | Render a saved list as an HTML page (covers, RRP, prices, marketplace links) and open it in Chrome |
 
 Gifts are first-class: recommend for another person, keep their taste notes in `people/`, and
 track ideas and gifts given in `inventory/gifts.json`, separate from your own taste.

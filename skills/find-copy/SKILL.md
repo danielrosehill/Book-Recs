@@ -21,10 +21,12 @@ delivery matters. Defaults come from `config.yaml` (`marketplaces`, `formats`).
    results. Collect each format on offer: price, Prime yes/no, delivery date, rating and count.
 3. Open the best match's product page facts: print length, weight, dimensions, publisher, year
    and edition. Prefer the newest edition unless the user wants a specific one.
-4. Report: the recommended edition first (price, format, Prime, delivery date and the address
+4. Find the RRP (publisher list price) for that format: method in
+   `${CLAUDE_PLUGIN_ROOT}/references/workspace.md`, "RRP".
+5. Report: the recommended edition first (RRP, price, format, Prime, delivery date and the address
    it was quoted for, weight), then alternatives (other formats, cheaper used copies). Say plainly
    if the book is out of print (no new copies, collector prices).
-5. Open the product page in a new tab if the user asks. Update the price and ASIN on the
+6. Open the product page in a new tab if the user asks. Update the price, RRP and ASIN on the
    matching `wishlist.json` or `gifts.json` item, append to `log.md`, commit and push.
 
 ## Data storage

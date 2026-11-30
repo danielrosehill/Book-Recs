@@ -30,7 +30,9 @@ A marker for a different plugin is not a reading workspace. Say so and don't ado
 ├── people/
 │   └── <slug>.md               taste notes for gift recipients (what they like, what they own)
 ├── recommendations/
-│   └── YYYY-MM-DD_<slug>.md    each recommendation list as delivered
+│   ├── YYYY-MM-DD_<slug>.md    each recommendation list as delivered
+│   ├── YYYY-MM-DD_<slug>.json  the same list, machine-readable (references/shortlist-json.md)
+│   └── YYYY-MM-DD_<slug>.html  rendered page from the JSON (skill present-list)
 └── imports/
     ├── raw/                    exports exactly as downloaded (Goodreads CSV, Amazon CSV)
     └── processed/              raw files after import-history has merged them
@@ -87,3 +89,15 @@ unless the reader reads it too.
 - Every skill that changes state updates the JSON it touched, adds one line to `log.md`, and,
   if the workspace is a git repo, commits and pushes.
 - Dates are absolute (`YYYY-MM-DD`). Prices carry the date they were seen.
+- **RRP, always.** Every recommended book carries its RRP (the publisher's list price) next to
+  any street price, in the list, the JSON sidecar and the reply. See "RRP" below.
+
+## RRP
+
+The recommended retail price is the publisher's list price for a stated format and currency.
+Sources, best first: the publisher's own product page; the "List Price" Amazon shows struck
+through on the product page (`.a-text-price .a-offscreen`, or the `List Price:` text); a
+bookseller page that prints the RRP (Blackwell's and Waterstones show the UK RRP). Record
+`{amount, currency, format, source}`, the source naming the site and date. Give the RRP of the
+format being recommended (print, per the user's formats). If none is published (print on demand,
+out of print), say so (`"amount": null`) rather than quoting a street price as the RRP.
