@@ -91,6 +91,8 @@ unless the reader reads it too.
 - Every skill that changes state updates the JSON it touched, adds one line to `log.md`, and,
   if the workspace is a git repo, commits and pushes.
 - Dates are absolute (`YYYY-MM-DD`). Prices carry the date they were seen.
+- **Scope first.** Budget, format preference, need-by date and deliver-to address are settled
+  before research (`references/scope.md`) and saved with the list.
 - **RRP, always.** Every recommended book carries its RRP (the publisher's list price) next to
   any street price, in the list, the JSON sidecar and the reply. See "RRP" below.
 

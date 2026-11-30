@@ -9,8 +9,9 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 
 ## Inputs
 
-- The brief: mood, genre, subject, occasion, constraints (price, print only, Prime delivery,
-  weight for luggage).
+- The brief: mood, genre, subject, occasion.
+- The **scope**: budget, format preference (ebook / paperback / hardcover), need-by date and
+  where it is delivered. See `${CLAUDE_PLUGIN_ROOT}/references/scope.md`.
 - Who it is for: the reader (default) or another person (a gift).
 - Size: a full list (default, 4–7 picks) or a **shortlist** when the user asks for one or names a
   number ("three for each"): exactly that many picks, default 3.
@@ -18,6 +19,9 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 
 ## Steps
 
+0. Settle the scope (`references/scope.md`, "Step 0"): take it from the brief and
+   `config.yaml` `scope_defaults`; ask once, in one question, for any gap that would change
+   the picks.
 1. Locate the workspace (`${CLAUDE_PLUGIN_ROOT}/references/workspace.md`). Read `profile.md`
    and the titles in `inventory/books.json` and `wishlist.json`. For a gift, read
    `people/<slug>.md` if it exists and `inventory/gifts.json` (don't repeat a past gift).
@@ -27,14 +31,17 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 3. Verify each surviving candidate exists (title, author, year) with a web search or the
    marketplace. For every pick find the **RRP** (publisher list price; method in
    `references/workspace.md`, "RRP") and the current street price on the user's first
-   marketplace via skill `find-copy`'s lookup method, plus format and delivery if they were in the
-   brief. Mark each fact `confirmed` or `assumed`.
+   marketplace via skill `find-copy`'s lookup method, in the scoped format, with the delivery
+   date to the scoped address. Apply the scope (`references/scope.md`, "How the scope is
+   applied"): drop or flag picks over budget, in a disallowed format or arriving too late.
+   Mark each fact `confirmed` or `assumed`.
 4. Deliver 4–7 picks, ranked, each with: title, author, year, one line on what it is, one line
    on why *this reader* would like it (cite a book they loved or a stated preference), the RRP
-   (always) and the street price/format/delivery found. Group by sub-theme when the brief spans two. End with one
+   (always), the street price and format, and the delivery date with the address it is for
+   (`arrives in time` / `too late` when there is a need-by date). Group by sub-theme when the brief spans two. End with one
    clear "start here" recommendation.
-5. Save the list as `recommendations/YYYY-MM-DD_<slug>.md` (brief, who for, picks with RRP
-   and prices, what was verified) **and** its JSON sidecar `recommendations/YYYY-MM-DD_<slug>.json`
+5. Save the list as `recommendations/YYYY-MM-DD_<slug>.md` (brief, who for, scope, picks with
+   RRP, prices and delivery, what was verified) **and** its JSON sidecar `recommendations/YYYY-MM-DD_<slug>.json`
    (`${CLAUDE_PLUGIN_ROOT}/references/shortlist-json.md`). Rebuild the explorer and open the list with skill
    `present-list` (always for a shortlist; for a full list unless the user is not at a desktop).
    Append to `log.md`, commit and push.

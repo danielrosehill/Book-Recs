@@ -10,6 +10,9 @@ Every saved list `recommendations/YYYY-MM-DD_<slug>.md` gets a machine-readable 
   "brief": "the user's brief, condensed",
   "for": "Daniel",
   "date": "2026-11-30",
+  "scope": {"budget": {"max": 40, "currency": "USD", "per": "book"},
+            "formats": ["paperback", "hardcover"], "need_by": "2026-12-20",
+            "deliver_to": {"address": "Storrs, CT (Amazon.com default)", "final": "Jerusalem, in luggage"}},
   "marketplaces": ["amazon.com", "amazon.co.uk", "blackwells", "abebooks"],
   "sections": [
     {
@@ -31,7 +34,8 @@ Every saved list `recommendations/YYYY-MM-DD_<slug>.md` gets a machine-readable 
                   "source": "publisher page, 2026-11-30"},
           "prices": [
             {"site": "Amazon.com", "format": "paperback", "amount": 54.10, "currency": "USD",
-             "delivery": "Dec 4 (Storrs, CT)", "seen": "2026-11-30", "url": "https://www.amazon.com/dp/..."}
+             "delivery": "Dec 4 (Storrs, CT)", "in_time": true, "seen": "2026-11-30",
+             "url": "https://www.amazon.com/dp/..."}
           ],
           "links": {"Publisher": "https://...", "Free draft": "https://..."},
           "verified": "title/author/year confirmed (publisher); price confirmed (Amazon)"
@@ -46,6 +50,8 @@ Every saved list `recommendations/YYYY-MM-DD_<slug>.md` gets a machine-readable 
 - `rrp` is the publisher's list price (recommended retail price), **required**: see "RRP" in
   `workspace.md`. If no list price can be found, keep the object with `"amount": null` and say
   where you looked in `source`.
+- `scope`: see `scope.md`. Shown under the title of the list and batch pages. A pick outside
+  the scope carries `"flag": "over budget" | "too late" | "ebook only" | ...`.
 - `marketplaces` keys known to the renderer: `amazon.com`, `amazon.co.uk`, `amazon.de`,
   `blackwells`, `waterstones`, `bookshop.org`, `abebooks`, `bookfinder`, `steimatzky`.
   Default: the user's `config.yaml` `marketplaces` plus `link_marketplaces`, else

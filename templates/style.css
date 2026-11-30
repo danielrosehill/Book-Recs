@@ -38,6 +38,7 @@
   .chip.info { border-color: var(--line); color: var(--muted); }
   footer { margin-top: 32px; color: var(--muted); font: 13px system-ui, sans-serif; }
   @media (max-width: 600px) { .pick { flex-direction: column; } .cover { width: 90px; } }
+  .badge.flag { background: #a33; color: #fff; }
   /* batch + site */
   .crumbs { font: 13px system-ui, sans-serif; margin-bottom: 14px; }
   .crumbs a { text-decoration: none; }

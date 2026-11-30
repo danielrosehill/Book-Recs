@@ -83,7 +83,7 @@ def render_pick(p: dict, markets: list[str]) -> str:
             site = link(o["url"], o.get("site", "link"))
         rows.append(
             f"<tr><td>{site}</td><td>{esc(o.get('format'))}</td><td class='num'>{esc(money(o))}</td>"
-            f"<td>{esc(o.get('delivery'))}</td><td class='muted'>{esc(o.get('seen'))}</td></tr>")
+            f"<td>{esc(o.get('delivery'))}{' ✓' if o.get('in_time') is True else ' ✗ late' if o.get('in_time') is False else ''}</td><td class='muted'>{esc(o.get('seen'))}</td></tr>")
     prices = (f'<table class="prices"><tr><th>Where</th><th>Format</th><th>Price</th><th>Delivery</th><th>Seen</th></tr>'
               f'{"".join(rows)}</table>') if rows else ""
     mk = [link(build_url(MARKETS[m], ident, q), MARKETS[m][0], "chip") for m in markets if m in MARKETS]
@@ -91,6 +91,8 @@ def render_pick(p: dict, markets: list[str]) -> str:
     for label, url in (p.get("links") or {}).items():
         info.append(link(url, label, "chip info"))
     badge = '<span class="badge">Start here</span>' if p.get("start_here") else ""
+    if p.get("flag"):
+        badge += f' <span class="badge flag">{esc(p["flag"])}</span>'
     rank = f'<span class="rank">{esc(p.get("rank"))}</span>' if p.get("rank") else ""
     meta = " · ".join(x for x in [esc(p.get("author")), esc(p.get("year")), esc(p.get("edition")),
                                   esc(p.get("isbn13"))] if x)
@@ -151,8 +153,30 @@ def page(title: str, subtitle: str, brief: str, body: str, nav: str = "", notes:
             .replace("{{NOTES}}", notes))
 
 
+def scope_line(scope: dict | None) -> str:
+    """One-line summary of a scope (references/scope.md)."""
+    if not scope:
+        return ""
+    parts = []
+    b = scope.get("budget")
+    if b and b.get("max") is not None:
+        parts.append(f"Budget ≤ {money({'amount': b['max'], 'currency': b.get('currency', 'USD')})}"
+                     f" {'per book' if b.get('per', 'book') == 'book' else 'total'}")
+    elif "budget" in scope:
+        parts.append("No budget limit")
+    if scope.get("formats"):
+        parts.append(" > ".join(scope["formats"]))
+    parts.append(f"needed by {scope['need_by']}" if scope.get("need_by") else "no deadline")
+    d = scope.get("deliver_to")
+    if isinstance(d, dict) and d.get("address"):
+        parts.append(f"delivered to {d['address']}" + (f" → {d['final']}" if d.get("final") else ""))
+    elif isinstance(d, str) and d:
+        parts.append(f"delivered to {d}")
+    return " · ".join(parts)
+
+
 def subtitle(data: dict) -> str:
-    return " · ".join(str(x) for x in [data.get("for"), data.get("date")] if x)
+    return " · ".join(str(x) for x in [data.get("for"), data.get("date"), scope_line(data.get("scope"))] if x)
 
 
 def render_list_page(data: dict, crumbs: str = "") -> str:

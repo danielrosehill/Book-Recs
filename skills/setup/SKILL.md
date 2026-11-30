@@ -30,6 +30,10 @@ Creates (or connects) the reading workspace and records where it is.
    home_country: <ISO code; decides which bookshops to check and where delivery dates apply>
    marketplaces: [amazon.com]   # order to check in find-copy
    formats: [paperback, hardcover]   # preferred, in order; add kindle/audiobook if wanted
+   scope_defaults:                   # optional; references/scope.md. Unset keys are asked per search
+     budget: null                    # e.g. {max: 30, currency: USD, per: book}
+     need_by: null
+     deliver_to: null                # e.g. {address: "Storrs, CT", final: "Jerusalem"}
    ```
    Ask only for what you cannot infer; `formats` defaults as shown.
 6. Commit and push the workspace if it is a git repo. Offer `import-history` next.
