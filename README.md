@@ -20,6 +20,7 @@ ideally a private git repo, which `setup` creates or connects.
 | `more-like-this` | "If you liked X, you might also like…", each pick linked to the seed book |
 | `find-copy` | Edition, format, RRP, price, Prime, delivery date and weight on Amazon (or other bookshops) |
 | `batch-recommend` | Several briefs at once: parallel research, a shortlist each, one batch page |
+| `preferences` | Standing preferences (budget, format order, recency, delivery, need-by) applied to every search |
 | `present-list` | Rebuild the local explorer (index by date with search, list and batch pages with covers, RRP, prices, marketplace links) and open it in Chrome |
 
 Gifts are first-class: recommend for another person, keep their taste notes in `people/`, and

@@ -10,7 +10,7 @@ For a chosen title: the right edition, where to get it and when it would arrive.
 ## Inputs
 
 Title (and author) and the scope: budget, format preference (ebook / paperback / hardcover),
-need-by date, deliver-to address (`${CLAUDE_PLUGIN_ROOT}/references/scope.md`). Gaps come from
+recency, need-by date, deliver-to address (`${CLAUDE_PLUGIN_ROOT}/references/scope.md`). Gaps come from
 `config.yaml` (`scope_defaults`, `marketplaces`, `formats`); ask once for any gap that matters.
 Prime matters only when the need-by date is close.
 

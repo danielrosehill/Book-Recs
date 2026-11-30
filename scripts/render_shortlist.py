@@ -166,6 +166,9 @@ def scope_line(scope: dict | None) -> str:
         parts.append("No budget limit")
     if scope.get("formats"):
         parts.append(" > ".join(scope["formats"]))
+    r = scope.get("recency")
+    if r and r.get("since") and r.get("strength", "strong") != "none":
+        parts.append(f"{'published' if r.get('strength', 'strong') == 'strong' else 'prefer'} {r['since']}+")
     parts.append(f"needed by {scope['need_by']}" if scope.get("need_by") else "no deadline")
     d = scope.get("deliver_to")
     if isinstance(d, dict) and d.get("address"):

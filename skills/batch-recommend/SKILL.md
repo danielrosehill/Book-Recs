@@ -11,7 +11,7 @@ shows them all with a jump bar, linked from the explorer index.
 ## Inputs
 
 The briefs (split the user's message into one brief each), the size per brief (default 3),
-who they are for, and the **scope** (budget, formats, need-by, deliver-to:
+who they are for, and the **scope** (budget, formats, recency, need-by, deliver-to:
 `${CLAUDE_PLUGIN_ROOT}/references/scope.md`). One scope covers the batch unless a brief
 overrides it; a budget may be per book or for the whole batch.
 

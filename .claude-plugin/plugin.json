@@ -1,6 +1,6 @@
 {
   "name": "book-recs",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Book recommendations from your own reading history: import Goodreads/Amazon, log verdicts, taste profile, 'more like this', find a Prime copy, RRP on every pick, batch searches, and a local HTML explorer of every list to open in Chrome.",
   "author": {"name": "Daniel Rosehill", "url": "https://github.com/danielrosehill"},
   "repository": "https://github.com/danielrosehill/Book-Recs",

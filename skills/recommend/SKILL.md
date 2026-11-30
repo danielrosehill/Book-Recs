@@ -10,8 +10,8 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 ## Inputs
 
 - The brief: mood, genre, subject, occasion.
-- The **scope**: budget, format preference (ebook / paperback / hardcover), need-by date and
-  where it is delivered. See `${CLAUDE_PLUGIN_ROOT}/references/scope.md`.
+- The **scope**: budget, format preference (ebook / paperback / hardcover), recency, need-by
+  date and where it is delivered. See `${CLAUDE_PLUGIN_ROOT}/references/scope.md`.
 - Who it is for: the reader (default) or another person (a gift).
 - Size: a full list (default, 4–7 picks) or a **shortlist** when the user asks for one or names a
   number ("three for each"): exactly that many picks, default 3.
@@ -20,14 +20,15 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 ## Steps
 
 0. Settle the scope (`references/scope.md`, "Step 0"): take it from the brief and
-   `config.yaml` `scope_defaults`; ask once, in one question, for any gap that would change
+   the standing preferences (`config.yaml` `scope_defaults`, skill `preferences`); ask once, in one question, for any gap that would change
    the picks.
 1. Locate the workspace (`${CLAUDE_PLUGIN_ROOT}/references/workspace.md`). Read `profile.md`
    and the titles in `inventory/books.json` and `wishlist.json`. For a gift, read
    `people/<slug>.md` if it exists and `inventory/gifts.json` (don't repeat a past gift).
 2. Draft 10–15 candidates internally, wide and varied: the obvious pick, the cult pick, one
    outside the stated genre that hits the same *tone*. Drop anything already read, abandoned,
-   on the wishlist (unless the brief asks for it) or contrary to "Avoids".
+   on the wishlist (unless the brief asks for it) or contrary to "Avoids". With a recency
+   scope, search for recent books first rather than filtering a list of classics.
 3. Verify each surviving candidate exists (title, author, year) with a web search or the
    marketplace. For every pick find the **RRP** (publisher list price; method in
    `references/workspace.md`, "RRP") and the current street price on the user's first
