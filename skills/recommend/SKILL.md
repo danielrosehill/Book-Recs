@@ -14,8 +14,7 @@ The main skill. Turns a brief into a short, reasoned, verified list.
 - Who it is for: the reader (default) or another person (a gift).
 - Size: a full list (default, 4–7 picks) or a **shortlist** when the user asks for one or names a
   number ("three for each"): exactly that many picks, default 3.
-- Several briefs in one message: run steps 2–5 for each, in parallel where possible, one list
-  file per brief.
+- Several briefs in one message: use skill `batch-recommend` instead.
 
 ## Steps
 
@@ -36,7 +35,7 @@ The main skill. Turns a brief into a short, reasoned, verified list.
    clear "start here" recommendation.
 5. Save the list as `recommendations/YYYY-MM-DD_<slug>.md` (brief, who for, picks with RRP
    and prices, what was verified) **and** its JSON sidecar `recommendations/YYYY-MM-DD_<slug>.json`
-   (`${CLAUDE_PLUGIN_ROOT}/references/shortlist-json.md`). Render and open it with skill
+   (`${CLAUDE_PLUGIN_ROOT}/references/shortlist-json.md`). Rebuild the explorer and open the list with skill
    `present-list` (always for a shortlist; for a full list unless the user is not at a desktop).
    Append to `log.md`, commit and push.
 6. When the user picks one: add it to `wishlist.json` (or `gifts.json` for someone else) with

@@ -112,29 +112,60 @@ def render_pick(p: dict, markets: list[str]) -> str:
 </article>"""
 
 
+TEMPLATES = TEMPLATE.parent
+
+
+def css() -> str:
+    return (TEMPLATES / "style.css").read_text()
+
+
+def render_list_body(data: dict, markets: list[str] | None = None, heading_level: str = "h2") -> str:
+    """Sections and picks of one list, without page chrome."""
+    markets = markets or data.get("marketplaces") or DEFAULT_MARKETS
+    sections = data.get("sections") or [{"picks": data.get("picks", [])}]
+    body = []
+    for s in sections:
+        if s.get("heading"):
+            body.append(f"<{heading_level}>{esc(s['heading'])}</{heading_level}>")
+        if s.get("note"):
+            body.append(f'<p class="note">{esc(s["note"])}</p>')
+        body.extend(render_pick(p, markets) for p in s.get("picks", []))
+    return "\n".join(body)
+
+
+def notes_html(notes: list[str]) -> str:
+    items = "".join(f"<li>{esc(n)}</li>" for n in notes or [])
+    return f"<ul>{items}</ul>" if items else ""
+
+
+def page(title: str, subtitle: str, brief: str, body: str, nav: str = "", notes: str = "",
+         crumbs: str = "") -> str:
+    return (TEMPLATE.read_text()
+            .replace("{{CSS}}", css())
+            .replace("{{CRUMBS}}", crumbs)
+            .replace("{{TITLE}}", esc(title))
+            .replace("{{SUBTITLE}}", esc(subtitle))
+            .replace("{{BRIEF}}", esc(brief))
+            .replace("{{NAV}}", nav)
+            .replace("{{BODY}}", body)
+            .replace("{{NOTES}}", notes))
+
+
+def subtitle(data: dict) -> str:
+    return " · ".join(str(x) for x in [data.get("for"), data.get("date")] if x)
+
+
+def render_list_page(data: dict, crumbs: str = "") -> str:
+    return page(data.get("title", "Book shortlist"), subtitle(data), data.get("brief", ""),
+                render_list_body(data), notes=notes_html(data.get("notes", [])), crumbs=crumbs)
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1])
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_suffix(".html")
-    data = json.loads(src.read_text())
-    markets = data.get("marketplaces") or DEFAULT_MARKETS
-    sections = data.get("sections") or [{"picks": data.get("picks", [])}]
-    body = []
-    for s in sections:
-        if s.get("heading"):
-            body.append(f"<h2>{esc(s['heading'])}</h2>")
-        if s.get("note"):
-            body.append(f'<p class="note">{esc(s["note"])}</p>')
-        body.extend(render_pick(p, markets) for p in s.get("picks", []))
-    notes = "".join(f"<li>{esc(n)}</li>" for n in data.get("notes", []))
-    page = (TEMPLATE.read_text()
-            .replace("{{TITLE}}", esc(data.get("title", "Book shortlist")))
-            .replace("{{BRIEF}}", esc(data.get("brief", "")))
-            .replace("{{SUBTITLE}}", esc(" · ".join(x for x in [data.get("for"), data.get("date")] if x)))
-            .replace("{{BODY}}", "\n".join(body))
-            .replace("{{NOTES}}", f"<ul>{notes}</ul>" if notes else ""))
-    out.write_text(page)
+    out.write_text(render_list_page(json.loads(src.read_text())))
     print(out)
 
 

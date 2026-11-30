@@ -1,36 +1,43 @@
 ---
 name: present-list
-description: Render a saved book shortlist as an HTML page (covers, RRP, prices, links to marketplaces) and open it in Chrome. Use on "show me in Chrome", "open the shortlist", "present it".
+description: Show book recommendations in Chrome - render a list or batch as HTML (covers, RRP, prices, marketplace links) and rebuild the local explorer (index of every list by date, with search). Use on "show me in Chrome", "open the shortlist", "open the explorer", "present it".
 ---
 
-# Present a list in the browser
+# Present lists in the browser
 
-Turns a saved recommendation list into one page the user can browse: each pick with cover,
-what/why, RRP, the prices found, and one-click links to marketplaces and Goodreads.
+The workspace's `recommendations/` folder is a small static site, rebuilt from the JSON files:
 
-## Inputs
+| Page | From | What |
+|---|---|---|
+| `recommendations/index.html` | everything | Explorer: every list and batch grouped by date, live search over titles, authors and briefs, filters (batches, per person) |
+| `recommendations/<list>.html` | `<list>.json` | One list: each pick with cover, what/why, RRP, prices, marketplace and Goodreads links |
+| `recommendations/batches/<batch>.html` | `batches/<batch>.json` | Several lists on one page with a jump bar (skill `batch-recommend`) |
 
-A list in the workspace: `recommendations/YYYY-MM-DD_<slug>.json` (the sidecar written by
-`recommend`). Default: the newest one, or every list from the current session.
+Lists with only a `.md` (older ones) appear in the index linked to the Markdown.
 
 ## Steps
 
 1. Locate the workspace (`${CLAUDE_PLUGIN_ROOT}/references/workspace.md`).
-2. If the list has only a `.md` (older lists), write its `.json` sidecar first, following
-   `${CLAUDE_PLUGIN_ROOT}/references/shortlist-json.md`. Every pick needs `rrp`.
-3. Render: `uv run --script "${CLAUDE_PLUGIN_ROOT}/scripts/render_shortlist.py" <list.json>`
-   (no `uv`: `python3 -I` on the same path). It writes `<list>.html` next to the JSON and prints
-   the path.
-4. Open it in Chrome: `google-chrome --new-tab "file://<abs path>"` (or `xdg-open`, `open` on
-   macOS). Claude in Chrome `navigate` to a `file://` URL works only if the extension has file
-   access; the shell route always does.
-5. Several lists at once: render each and open each in its own tab.
-6. Commit the `.json` and `.html` with the list (workspace rule: log line, commit, push).
+2. If a list to show has only a `.md`, write its `.json` sidecar first
+   (`${CLAUDE_PLUGIN_ROOT}/references/shortlist-json.md`). Every pick needs `rrp`.
+3. Rebuild the whole site (cheap, stdlib only):
+   `uv run --script "${CLAUDE_PLUGIN_ROOT}/scripts/build_site.py" <workspace>`
+   (no `uv`: `python3 -I` on the same path). One list only, outside a workspace:
+   `scripts/render_shortlist.py <list.json> [out.html]`.
+4. Open what was asked for, default the new list or batch, else the index:
+   `google-chrome --new-tab "file://<abs path>"` (or `xdg-open`; `open` on macOS). The Claude in
+   Chrome extension refuses `file://` URLs; to look at a page yourself, serve the folder with
+   `python3 -m http.server --bind 127.0.0.1 <port>` and navigate there, then stop the server.
+5. Commit the generated `.html` with the lists (workspace rule: log line, commit, push). Never
+   hand-edit generated HTML; change the JSON or the templates and rebuild.
 
 ## Data storage
 
-Writes `recommendations/*.json` and `recommendations/*.html` in the workspace.
+Writes `recommendations/*.html`, `recommendations/batches/*.html`, `recommendations/index.html`
+(and missing `.json` sidecars) in the workspace.
 
 ## Notes
 
-The page is static and self-contained; nothing is fetched except cover images. Never add to cart.
+Templates: `${CLAUDE_PLUGIN_ROOT}/templates/` (`shortlist.html` for list and batch pages,
+`index.html` for the explorer, `style.css` shared and inlined, so every page is self-contained).
+Nothing is fetched at view time except cover images (Open Library). Never add to cart.

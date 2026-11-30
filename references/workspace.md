@@ -32,7 +32,9 @@ A marker for a different plugin is not a reading workspace. Say so and don't ado
 ├── recommendations/
 │   ├── YYYY-MM-DD_<slug>.md    each recommendation list as delivered
 │   ├── YYYY-MM-DD_<slug>.json  the same list, machine-readable (references/shortlist-json.md)
-│   └── YYYY-MM-DD_<slug>.html  rendered page from the JSON (skill present-list)
+│   ├── YYYY-MM-DD_<slug>.html  rendered page from the JSON (skill present-list)
+│   ├── batches/YYYY-MM-DD_<slug>.json|html  several lists from one request (skill batch-recommend)
+│   └── index.html              explorer over all lists and batches (generated; never hand-edit)
 └── imports/
     ├── raw/                    exports exactly as downloaded (Goodreads CSV, Amazon CSV)
     └── processed/              raw files after import-history has merged them

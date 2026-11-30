@@ -19,7 +19,8 @@ ideally a private git repo, which `setup` creates or connects.
 | `recommend` | Main skill: a ranked, verified list from a brief ("offbeat gift for an architect"), saved to the workspace with RRP on every pick; "shortlist" gives exactly N |
 | `more-like-this` | "If you liked X, you might also like…", each pick linked to the seed book |
 | `find-copy` | Edition, format, RRP, price, Prime, delivery date and weight on Amazon (or other bookshops) |
-| `present-list` | Render a saved list as an HTML page (covers, RRP, prices, marketplace links) and open it in Chrome |
+| `batch-recommend` | Several briefs at once: parallel research, a shortlist each, one batch page |
+| `present-list` | Rebuild the local explorer (index by date with search, list and batch pages with covers, RRP, prices, marketplace links) and open it in Chrome |
 
 Gifts are first-class: recommend for another person, keep their taste notes in `people/`, and
 track ideas and gifts given in `inventory/gifts.json`, separate from your own taste.
