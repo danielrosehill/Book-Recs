@@ -1,0 +1,17 @@
+{
+  "name": "book-recs",
+  "version": "1.0.0",
+  "description": "Book recommendations from your own reading history: import Goodreads/Amazon, log verdicts, taste profile, 'more like this', and find a Prime copy.",
+  "author": {"name": "Daniel Rosehill", "url": "https://github.com/danielrosehill"},
+  "repository": "https://github.com/danielrosehill/Book-Recs",
+  "license": "MIT",
+  "keywords": ["books", "reading", "recommendations", "goodreads", "amazon", "gifts"],
+  "userConfig": {
+    "data_dir": {
+      "type": "directory",
+      "title": "Data folder",
+      "description": "Your own settings for book-recs (holds the pointer to your reading workspace). Leave empty to follow your default pattern (~/.config/plugin-data.env), else ~/.claude-user-data/book-recs/",
+      "required": false
+    }
+  }
+}
